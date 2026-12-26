@@ -1,0 +1,30 @@
+def calculate(a: float, b: float, op: str) -> float:
+    if op == "+":
+        return a + b
+    if op == "-":
+        return a - b
+    if op == "*":
+        return a * b
+    if op == "/":
+        if b == 0:
+            raise ZeroDivisionError("Деление на ноль невозможно.")
+        return a / b
+    raise ValueError("Неизвестная операция. Используйте +, -, *, /.")
+
+
+def main() -> None:
+    print("Простой калькулятор (+, -, *, /)")
+    try:
+        a = float(input("Введите первое число: "))
+        op = input("Введите операцию (+, -, *, /): ").strip()
+        b = float(input("Введите второе число: "))
+        result = calculate(a, b, op)
+        print(f"Результат: {result}")
+    except ValueError as err:
+        print(f"Ошибка ввода: {err}")
+    except ZeroDivisionError as err:
+        print(f"Ошибка: {err}")
+
+
+if __name__ == "__main__":
+    main()
